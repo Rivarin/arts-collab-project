@@ -48,21 +48,22 @@ body {
     margin-bottom: 100px;
 }
 
-    #text-stage.is-entering {
-        animation: fadeSlideIn 0.35s ease forwards;
-    }
-
-    #text-stage.is-leaving {
-        animation: fadeSlideOut 0.3s ease forwards;
-    }
-
-
 #interactables-stage {
     display: flex;
     justify-content: center;
     gap: 12px;
     flex-wrap: wrap;
 }
+
+    #text-stage.is-entering,
+    #interactables-stage.is-entering {
+        animation: fadeSlideIn 0.35s ease forwards;
+    }
+
+    #text-stage.is-leaving,
+    #interactables-stage.is-leaving {
+        animation: fadeSlideOut 0.3s ease forwards;
+    }
 
 .step-controls {
     font-size: 1rem;

@@ -11,12 +11,6 @@
         let yesButton = null;
         let noButton = null;
 
-        const cleanup = () => {
-            shownText.remove();
-            if (yesButton) yesButton.remove();
-            if (noButton) noButton.remove();
-        };
-
         const yesClicked = () => {
             if (state) state.value = "true";
         };
@@ -29,7 +23,6 @@
         yesButton.type = "button";
         yesButton.textContent = "yes";
         yesButton.addEventListener("click", () => {
-            cleanup();
             yesClicked();
             onComplete();
         });
@@ -39,7 +32,6 @@
         noButton.type = "button";
         noButton.textContent = "no";
         noButton.addEventListener("click", () => {
-            cleanup();
             noClicked();
             onComplete();
         });

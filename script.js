@@ -16,24 +16,36 @@ const flow = [
     new PromptText(null, "data privacy issues bla bla bla, this topic isn't new to you."),
     new PromptText(null, "or it might."),
     new PromptBooleanQuestion("either way, if you have nothing to hide there shouldn't be any problem right?"),
-    new PromptText(state, "NO! privacy is privacy", "thats right! of course there is, after all"),
+    new PromptText(state, "NO! privacy. is. privacy.", "thats right! of course there is, after all"),
     new PromptText(null, "you wouldn't want a stranger reading all your text messages right?")
 ];
 
+let isTransitioning = false;
 function runStep() {
     const step = flow[index];
     if (!step) {
         return;
     }
 
-    textStage.classList.remove("is-leaving", "is-entering");
-    void textStage.offsetWidth;
-    textStage.classList.add("is-entering");
+    isTransitioning = false;
+    textStage.innerHTML = "";
+    interactablesStage.innerHTML = "";
+
+    [textStage, interactablesStage].forEach((el) => {
+        el.classList.remove("is-leaving", "is-entering");
+        void el.offsetWidth;
+        el.classList.add("is-entering");
+    });
 
     step.render(textStage, interactablesStage, () => {
-        textStage.classList.remove("is-entering");
-        void textStage.offsetWidth;
-        textStage.classList.add("is-leaving");
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        [textStage, interactablesStage].forEach((el) => {
+            el.classList.remove("is-entering");
+            void el.offsetWidth;
+            el.classList.add("is-leaving");
+        });
 
         setTimeout(() => {
             index += 1;

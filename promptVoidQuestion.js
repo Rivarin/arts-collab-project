@@ -15,15 +15,6 @@
         let nextButton = null;
         const optionButtons = [];
 
-        const cleanup = () => {
-            shownText.remove();
-            if (inputField) inputField.remove();
-            if (nextButton) nextButton.remove();
-            for (let i = 0; i < optionButtons.length; i++) {
-                optionButtons[i].remove();
-            }
-        };
-
         if (this.type === "field") {
             inputField = document.createElement("input");
             inputField.type = "text";
@@ -33,8 +24,7 @@
             nextButton = document.createElement("button");
             nextButton.type = "button";
             nextButton.textContent = "next";
-            nextButton.addEventListener("click", () => {
-                cleanup();
+            nextButton.addEventListener("click", () => {;
                 onComplete();
             });
             interactablesStage.appendChild(nextButton);
@@ -44,7 +34,6 @@
                 listButton.type = "button";
                 listButton.textContent = this.listOptions[i];
                 listButton.addEventListener("click", () => {
-                    cleanup();
                     onComplete();
                 });
 

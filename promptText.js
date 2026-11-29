@@ -24,8 +24,6 @@
         nextButton.type = "button";
         nextButton.textContent = "next";
         nextButton.addEventListener("click", () => {
-            shownText.remove();
-            nextButton.remove();
             onComplete();
         });
 

@@ -19,10 +19,43 @@ body {
     margin-bottom: 18px;
 }
 
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeSlideOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+}
+
 #text-stage {
     font-size: 1.75rem;
     margin-bottom: 100px;
 }
+
+    #text-stage.is-entering {
+        animation: fadeSlideIn 0.35s ease forwards;
+    }
+
+    #text-stage.is-leaving {
+        animation: fadeSlideOut 0.3s ease forwards;
+    }
+
 
 #interactables-stage {
     display: flex;

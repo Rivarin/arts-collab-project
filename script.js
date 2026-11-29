@@ -26,9 +26,19 @@ function runStep() {
         return;
     }
 
+    textStage.classList.remove("is-leaving", "is-entering");
+    void textStage.offsetWidth;
+    textStage.classList.add("is-entering");
+
     step.render(textStage, interactablesStage, () => {
-        index += 1;
-        runStep();
+        textStage.classList.remove("is-entering");
+        void textStage.offsetWidth;
+        textStage.classList.add("is-leaving");
+
+        setTimeout(() => {
+            index += 1;
+            runStep();
+        }, 300);
     }, state);
 }
 

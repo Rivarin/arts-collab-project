@@ -11,6 +11,28 @@ body {
 #stage {
     width: min(540px, 90vw);
     text-align: center;
+
+}
+
+.step-text {
+    font-size: 1.75rem;
+    margin-bottom: 18px;
+}
+
+#text-stage {
+    font-size: 1.75rem;
+    margin-bottom: 100px;
+}
+
+#interactables-stage {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.step-controls {
+    font-size: 1rem;
 }
 
 .prompt {

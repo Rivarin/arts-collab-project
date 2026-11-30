@@ -48,6 +48,21 @@ body {
     margin-bottom: 100px;
 }
 
+#text-stage p {
+    white-space: pre-line;
+}
+
+    #text-stage p.legal-text {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        text-align: left;
+        max-height: 50vh;
+        overflow-y: auto;
+        padding: 16px;
+        border: 2px solid #000000;
+        margin-bottom: 24px;
+    }
+
 #interactables-stage {
     display: flex;
     justify-content: center;

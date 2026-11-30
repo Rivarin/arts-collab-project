@@ -1,32 +1,31 @@
 ﻿export class PromptText {
-    constructor(state = null, textToWrite, otherTextToWrite) {
+    constructor(state, trueText, falseText = null, stateKey = "value", buttonText = "next") {
         this.state = state;
-        this.textToWrite = textToWrite;
-        this.otherTextToWrite = otherTextToWrite;
+        this.trueText = trueText;
+        this.falseText = falseText;
+        this.stateKey = stateKey;
+        this.buttonText = buttonText;
     }
 
     render(textStage, interactablesStage, onComplete) {
         const shownText = document.createElement("p");
 
-        if (this.state === null) {
-            shownText.textContent = this.textToWrite;
-        } else if (this.state.value === "true") {
-            this.state.value = null
-            shownText.textContent = this.textToWrite;
-        } else if (this.state.value === "false") {
-            this.state.value = null
-            shownText.textContent = this.otherTextToWrite;
+        if (this.state && this.falseText !== null) {
+            const val = this.state[this.stateKey];
+            const isTruthy = val === true || val === "true" || val === "yes";
+            shownText.textContent = isTruthy ? this.trueText : this.falseText;
+        } else {
+            shownText.textContent = this.trueText;
         }
 
         textStage.appendChild(shownText);
 
         const nextButton = document.createElement("button");
         nextButton.type = "button";
-        nextButton.textContent = "next";
+        nextButton.textContent = this.buttonText;
         nextButton.addEventListener("click", () => {
             onComplete();
         });
-
         interactablesStage.appendChild(nextButton);
     }
 }

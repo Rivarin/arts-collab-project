@@ -1,11 +1,17 @@
 ﻿export class PromptBooleanQuestion {
-    constructor(textToAsk) {
+    constructor(textToAsk, isLegal = false) {
         this.textToAsk = textToAsk;
+        this.isLegal = isLegal;
     }
 
     render(textStage, interactablesStage, onComplete, state = null) {
         const shownText = document.createElement("p");
         shownText.textContent = this.textToAsk;
+
+        if (this.isLegal || this.textToAsk.includes("\n")) {
+            shownText.classList.add("legal-text");
+        }
+
         textStage.appendChild(shownText);
 
         let yesButton = null;

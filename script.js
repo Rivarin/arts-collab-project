@@ -12,7 +12,7 @@ let index = 0;
 const flow = [
     new PromptVoidQuestion("Are you a robot?", null, "list", ["no", "skip"]),
     new PromptReturnQuestion("We use cookies to improve your browsing experience, analyze site traffic, and personalize content. \n\n Accept all cookies?", "hasCookies", null, "list", ["accept all", "reject all"], true),
-    new PromptText(null, "Before entering the site, please answer our survey"),
+    new PromptText(null, "Before entering the site, please answer our survey", null, null, "okay"),
     new PromptVoidQuestion("What is your name?", null, "field"),
     new PromptVoidQuestion("What is your age range?", null, "list", ["17 and below", "18-29", "30 - 49", "50 and above"]),
     new PromptVoidQuestion("What country are you from?", null, "field"),

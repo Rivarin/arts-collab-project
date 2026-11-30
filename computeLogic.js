@@ -31,6 +31,10 @@ export class ComputeLogic {
                 state[this.resultName] = a && b;
             }
 
+            else if (this.operationType === "xnor") {
+                state[this.resultName] = a === b;
+            }
+
             else
             {
                 throw new Error(`Unsupported logic operation: ${this.operationType}`);

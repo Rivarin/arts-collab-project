@@ -1,10 +1,11 @@
 ﻿export class PromptText {
-    constructor(state, trueText, falseText = null, stateKey = "value", buttonText = "next") {
+    constructor(state, trueText, falseText = null, stateKey = "value", buttonText = "next", inverted = false) {
         this.state = state;
         this.trueText = trueText;
         this.falseText = falseText;
         this.stateKey = stateKey;
         this.buttonText = buttonText;
+        this.inverted = inverted;
     }
 
     render(textStage, interactablesStage, onComplete) {

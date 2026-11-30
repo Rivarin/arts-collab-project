@@ -24,7 +24,13 @@
             nextButton = document.createElement("button");
             nextButton.type = "button";
             nextButton.textContent = "next";
-            nextButton.addEventListener("click", () => {;
+            nextButton.addEventListener("click", () => {
+                const value = inputField.value.trim();
+                if (!value) {
+                    inputField.focus();
+                    return;
+                }
+
                 onComplete();
             });
             interactablesStage.appendChild(nextButton);

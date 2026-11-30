@@ -10,13 +10,16 @@ const interactablesStage = document.getElementById("interactables-stage");
 let index = 0;
 
 const flow = [
+    new PromptVoidQuestion("Are you a robot?", null, "list", ["no", "skip"]),
     new PromptReturnQuestion("We use cookies to improve your browsing experience, analyze site traffic, and personalize content. \n\n Accept all cookies?", "hasCookies", null, "list", ["accept all", "reject all"], true),
     new PromptVoidQuestion("Before entering the site, what is your name?", null, "field"),
     new PromptVoidQuestion("What is your age range?", null, "list", ["17 and below", "18-29", "30 - 49", "50 and above"]),
     new PromptVoidQuestion("What country are you from??", null, "field"),
+    new PromptVoidQuestion("What is your current relationship status?", null, "list", ["single", "taken", "it's complicated"]),
     new PromptReturnQuestion("Do you live alone", "isAlone", null, "list", ["yes", "no"]),
     new PromptVoidQuestion("Are you employed?", null, "list", ["yes", "no"]),
-    new PromptReturnQuestion("Did you lie?", "didLie", null, "list", ["yes", "no"]),
+    new PromptVoidQuestion("Do you consider yourself an honest person?", null, "list", ["yes", "mostly", "no"]),
+    new PromptReturnQuestion("Answer this honestly, did you lie?", "didLie", null, "list", ["yes", "no"]),
     new PromptText(state, "Good, you're smart, although some people would give away their information", "really? why did you give your information to some random website?", "didLie"),
     new PromptText(null, "..."),
     new ComputeLogic("isAlone", "didLie", "xor", "actuallyAlone"),
@@ -42,22 +45,27 @@ Effective Date: Immediately Upon Page Load | Last Revised: Moments Ago
 Do you agree?`, true),
     new PromptText(state, "Good.", "oh..."),
     new PromptText(null, "..."),
-    new PromptText(state, "Did you read it?", "Guess you read it huh?"),
-    new PromptText(null, "7. Data Collection & Transfer. You agree to having all your personal details, browser fingerprints, local storage artifacts, private messages, unsent drafts, and future regrets obtained, indexed, archived, and sold by standardprocedure.co and its unnamed third-party affiliates, data brokers, and algorithmic partners."),
-    new PromptText(null, "8. Third-Party Syndication. Once transferred, your data ceases to be yours in any meaningful legal or philosophical sense. standardprocedure.co bears no responsibility for how enthusiastically external entities monetize your predictability."),
-    new PromptText(null, "Thats not even all of it"),
-    new PromptText(null, "When was the last time you read a terms and conditions?"),
+    new PromptText(state, "Did you read it?", "Guess you read it huh?", "value", "...", true),
+    new PromptText(null, "7. Data Collection & Transfer. You agree to having all your personal details, browser fingerprints, local storage artifacts, private messages, unsent drafts, and future regrets obtained, indexed, archived, and sold by standardprocedure.co and its unnamed third-party affiliates, data brokers, and algorithmic partners.", null, null, "next", true),
+    new PromptText(null, "8. Third-Party Syndication. Once transferred, your data ceases to be yours in any meaningful legal or philosophical sense. standardprocedure.co bears no responsibility for how enthusiastically external entities monetize your predictability.", null, null, "next", true),
+    new PromptText(null, "That's not even all of it", null, null, "..."),
+    new PromptText(null, "When was the last time you read a terms and conditions?", null, null, "..."),
     new PromptText(null, "What are you really saying yes to?"),
     new PromptText(null, "..."),
-    new PromptText(state, "Well atleast NOW you're aware", "Well atleast you're aware"),
+    new PromptText(state, "Well at least NOW you're aware", "Well at least you're aware"),
     new PromptText(null, "..."),
-    new PromptText(null, "what about those cookies?"),
-    new PromptBooleanQuestion("did you accept them?"),
-    new ComputeLogic("hasCookies", "value", "and", "liedAboutCookies"),
-    new PromptText(null, "really? let me check", null, null, "what?"),
-    new PromptText(state, "yep that checks out", "you lied?", "liedAboutCookies", "how did you know?"),
-    new PromptVoidQuestion("how did I know?", null, "list", ["yeah"]),
-    new PromptText(state, "the same way I know you actually live alone", "the same way I know you actually don't live alone", "actuallyAlone", "..."),
+    new PromptText(null, "What about those cookies?", null, null, "what?", true),
+    new PromptBooleanQuestion("Did you accept them?"),
+    new ComputeLogic("hasCookies", "value", "xnor", "liedAboutCookies"),
+    new PromptText(null, "Really? let me check", null, null, "what?"),
+    new PromptText(null, "..."),
+    new PromptText(state, "Yep that checks out", "you lied", "liedAboutCookies", "how did you know?"),
+    new PromptVoidQuestion("How did I know?", null, "list", ["yeah"]),
+    new PromptText(null, "..."),
+    new PromptText(state, "The same way I know you actually live alone", "the same way I know you actually don't live alone", "actuallyAlone", "...", true),
+    new PromptText(null, "😊", null, null, "..."),
+    new PromptText(null, "...")
+    new PromptText(null, "We think")
 ];
 
 let isTransitioning = false;
@@ -66,6 +74,8 @@ function runStep() {
     if (!step) {
         return;
     }
+
+    document.body.classList.toggle("is-inverted", Boolean(step.inverted));
 
     if (step.isInstant) {
         step.render(textStage, interactablesStage, () => {

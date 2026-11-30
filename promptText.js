@@ -3,7 +3,7 @@
         this.state = state;
         this.trueText = trueText;
         this.falseText = falseText;
-        this.stateKey = stateKey;
+        this.stateKey = stateKey ?? "value";
         this.buttonText = buttonText;
         this.inverted = inverted;
     }
@@ -21,12 +21,14 @@
 
         textStage.appendChild(shownText);
 
-        const nextButton = document.createElement("button");
-        nextButton.type = "button";
-        nextButton.textContent = this.buttonText;
-        nextButton.addEventListener("click", () => {
-            onComplete();
-        });
-        interactablesStage.appendChild(nextButton);
+        if (this.buttonText !== null) {
+            const nextButton = document.createElement("button");
+            nextButton.type = "button";
+            nextButton.textContent = this.buttonText;
+            nextButton.addEventListener("click", () => {
+                onComplete();
+            });
+            interactablesStage.appendChild(nextButton);
+        }
     }
 }

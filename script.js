@@ -4,27 +4,15 @@ import { PromptBooleanQuestion } from "./promptBooleanQuestion.js";
 import { PromptReturnQuestion } from "./promptReturnQuestion.js";
 import { ComputeLogic } from "./computeLogic.js";
 
-const state = {}
+const state = {};
 const textStage = document.getElementById("text-stage");
 const interactablesStage = document.getElementById("interactables-stage");
 let index = 0;
+let cookieStartTime = 0;
 
 const flow = [
     new PromptVoidQuestion("Are you a robot?", null, "list", ["no", "skip"]),
-    new PromptReturnQuestion("We use cookies to improve your browsing experience, analyze site traffic, and personalize content. \n\n Accept all cookies?", "hasCookies", null, "list", ["accept all", "reject all"], true),
-    new PromptText(null, "Before entering the site, please answer our survey", null, null, "okay"),
-    new PromptVoidQuestion("What is your name?", null, "field"),
-    new PromptVoidQuestion("What is your age range?", null, "list", ["17 and below", "18-29", "30 - 49", "50 and above"]),
-    new PromptVoidQuestion("What country are you from?", null, "field"),
-    new PromptVoidQuestion("What is your current relationship status?", null, "list", ["single", "taken", "it's complicated"]),
-    new PromptReturnQuestion("Do you live alone?", "isAlone", null, "list", ["yes", "no"]),
-    new PromptVoidQuestion("Are you employed?", null, "list", ["yes", "no"]),
-    new PromptVoidQuestion("Do you consider yourself an honest person?", null, "list", ["yes", "mostly", "no"]),
-    new PromptReturnQuestion("Answer this honestly, did you lie?", "didLie", null, "list", ["yes", "no"]),
-    new PromptText(state, "Good, you're smart, although some people would give away their information", "really? why did you give your information to some random website?", "didLie"),
-    new PromptText(null, "..."),
-    new ComputeLogic("isAlone", "didLie", "xor", "actuallyAlone"),
-    new PromptText(null, "Now all you have to do is read the terms and conditions before continuing "),
+    new PromptReturnQuestion("We use cookies to improve your browsing experience, analyze site traffic, gather your data, and personalize content. \n\n Accept all cookies?", "hasCookies", null, "list", ["accept all"], true),
     new PromptBooleanQuestion(`Terms and Conditions of Use — standardprocedure.co
 Effective Date: Immediately Upon Page Load | Last Revised: Moments Ago
 
@@ -44,23 +32,43 @@ Effective Date: Immediately Upon Page Load | Last Revised: Moments Ago
 14. Limitation of Liability. The Service is provided "as is" and "as available" without warranties of any kind, either express or implied. In no event shall standardprocedure.co be liable for any indirect, incidental, or consequential damages arising out of your use of the Service.
 
 Do you agree?`, true),
-    new PromptText(state, "Good.", "oh..."),
+    new PromptText(null, "Before entering the site, please answer our survey", null, null, "okay"),
+    new PromptVoidQuestion("What is your name?", null, "field"),
+    new PromptVoidQuestion("What is your age range?", null, "list", ["17 and below", "18-29", "30 - 49", "50 and above"]),
+    new PromptVoidQuestion("What country are you from?", null, "field"),
+    new PromptVoidQuestion("What is your current relationship status?", null, "list", ["single", "taken", "it's complicated"]),
+    new PromptReturnQuestion("Do you live alone?", "isAlone", null, "list", ["yes", "no"]),
+    new PromptVoidQuestion("Are you employed?", null, "list", ["yes", "no"]),
+    new PromptVoidQuestion("Do you consider yourself an honest person?", null, "list", ["yes", "mostly", "no"]),
+    new PromptReturnQuestion("Answer this honestly, did you lie?", "didLie", null, "list", ["yes", "no"]),
+    new PromptText(state, "Good, you're smart, although some people would give away their information", "really? why did you give your information to some random website?", "didLie"),
+    new PromptText(null, "..."),
+    new ComputeLogic("isAlone", "didLie", "xor", "actuallyAlone"),
+    new PromptText(null, "Let's check if you accepted or rejected the terms and conditions"),
+    new PromptText(null, "..."),
+    new PromptText(state, "You did", "You didn't"),
     new PromptText(null, "..."),
     new PromptText(state, "Did you read it?", "Guess you read it huh?", "value", "...", true),
     new PromptText(null, "7. Data Collection & Transfer. You agree to having all your personal details, browser fingerprints, local storage artifacts, private messages, unsent drafts, and future regrets obtained, indexed, archived, and sold by standardprocedure.co and its unnamed third-party affiliates, data brokers, and algorithmic partners.", null, null, "next", true),
     new PromptText(null, "8. Third-Party Syndication. Once transferred, your data ceases to be yours in any meaningful legal or philosophical sense. standardprocedure.co bears no responsibility for how enthusiastically external entities monetize your predictability.", null, null, "next", true),
-    new PromptText(null, "That's not even all of it", null, null, "..."),
-    new PromptText(null, "When was the last time you read a terms and conditions?", null, null, "..."),
-    new PromptText(null, "What are you really saying yes to?"),
+    new PromptText(null, "9. Retroactive Consent. This agreement applies not only to your current session, but retroactively to every search query, late-night impulse click, and deleted tab you have generated since 2016.", null, null, "next", true),
+    new PromptText(null, '10. Illusion of Choice. Any "no, " "decline, " or "manage preferences" interface elements presented by the Service exist purely for aesthetic balance and emotional comfort, and do not constitute an actionable opt-out mechanism.', null, null, "next", true),
+    new PromptText(null, "When was the last time you read a terms and conditions?", null, null, "...", true),
+    new PromptText(null, "What are you really saying yes to?", null, null, "...", true),
     new PromptText(null, "..."),
     new PromptText(state, "Well at least NOW you're aware", "Well at least you're aware"),
     new PromptText(null, "..."),
     new PromptText(null, "What about those cookies?", null, null, "what about them?", true),
-    new PromptBooleanQuestion("Did you accept them?"),
-    new ComputeLogic("hasCookies", "value", "xnor", "liedAboutCookies"),
-    new PromptText(null, "Really? let me check", null, null, "what?"),
+    new PromptBooleanQuestion("Did you think before accepting them?"),
+    new PromptText(null, "Really? Let me check...", null, null, "what?"),
     new PromptText(null, "..."),
-    new PromptText(state, "Yep that checks out", "you lied", "liedAboutCookies", "how did you know?"),
+    new PromptText(
+        state,
+        "You clicked in under 2.5 seconds. You barely looked at them",
+        "Okay, fair—you actually paused for a second",
+        "rushedCookies",
+        "how did you know?"
+    ),
     new PromptVoidQuestion("How did I know?", null, "list", ["yeah"]),
     new PromptText(null, "..."),
     new PromptText(state, "The same way I know you actually live alone", "the same way I know you actually don't live alone", "actuallyAlone", "...", true),
@@ -87,7 +95,7 @@ Do you agree?`, true),
     new PromptText(null, "All the times you've refreshed the page to retype something", null, null, "...", true),
     new PromptText(null, "...", null, null, "next", true),
     new PromptText(null, "YouTube has edited their links to track who opened them and who shared them", null, null, "what?", true),
-    new PromptText(null, "Some newsletters may contain hidden 1x1 spy pixels that tracks all the times you opened their email and read them", null, null, "...", true),
+    new PromptText(null, "Some newsletters may contain hidden 1x1 spy pixels that track all the times you opened their email and read them", null, null, "...", true),
     new PromptText(null, "These are only the tip of the iceberg", null, null, "next", true),
     new PromptText(null, "...", null, null, "next", true),
     new PromptText(null, "So then... what?", null, null, "next", true),
@@ -139,9 +147,19 @@ function runStep() {
         el.classList.add("is-entering");
     });
 
+    if (index === 1) {
+        cookieStartTime = performance.now();
+    }
+
     step.render(textStage, interactablesStage, () => {
         if (isTransitioning) return;
         isTransitioning = true;
+
+        if (index === 1) {
+            const elapsedMs = performance.now() - cookieStartTime;
+            state.cookieSeconds = (elapsedMs / 1000).toFixed(1);
+            state.rushedCookies = elapsedMs < 2500;
+        }
 
         [textStage, interactablesStage].forEach((el) => {
             el.classList.remove("is-entering");
